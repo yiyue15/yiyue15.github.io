@@ -274,6 +274,7 @@ li:not(.chip)::before {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    align-items: stretch;
 }
 
 .form-row {
@@ -318,9 +319,32 @@ input:focus, textarea:focus {
     box-shadow: 0 0 0 4px var(--accent-faint);
 }
 
+/* Error text styling */
+.error-text {
+    color: #d93025; /* Standard Google-style error red */
+    font-size: 12px;
+    margin-top: 4px;
+    display: none; /* Hidden by default */
+}
+
+/* Red border when the input is invalid */
+input.invalid {
+    border-color: #d93025 !important;
+}
+
+input.invalid:focus {
+    box-shadow: 0 0 0 4px rgba(217, 48, 37, 0.1);
+}
+
 /* The Button */
 .submit-button {
-    align-self: flex-start;
+    /* The Fix */
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    width: max-content; /* Ensures the button doesn't stretch to full width */
+
+    /* Your Aesthetic Styles */
     padding: 12px 28px;
     background-color: var(--accent);
     color: white;
@@ -349,5 +373,6 @@ input:focus, textarea:focus {
     
     .submit-button {
         width: 100%; /* Full width button on small screens */
+        align-self: stretch;
     }
 }
